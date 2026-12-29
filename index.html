@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>New Year 2027 Wishes</title>
+
+  <!-- Android Chrome / mobile browser bar color -->
+  <meta name="theme-color" content="#0f172a" />
+
+  <!-- iOS Home Screen Web App support -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="NY 2027" />
+
+  <!-- Android installable web app support -->
+  <meta name="mobile-web-app-capable" content="yes" />
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #0f172a;
+      background-image: radial-gradient(circle at top, #1e293b 0%, #0f172a 65%);
+      color: #f8fafc;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+    }
+
+    #app {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding: 20px 16px 28px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 12px 8px 4px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fbbf24;
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 999px;
+      padding: 6px 14px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: clamp(26px, 7vw, 32px);
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .unit {
+      background: rgba(30, 41, 59, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 14px;
+      padding: 12px 6px;
+      text-align: center;
+    }
+
+    .unit-val {
+      display: block;
+      font-size: 22px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #f8fafc;
+    }
+
+    .unit-lbl {
+      display: block;
+      font-size: 11px;
+      color: #cbd5e1;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-top: 2px;
+    }
+
+    .card {
+      background: rgba(30, 41, 59, 0.86);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 14px 32px rgba(2, 6, 23, 0.45);
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      color: #e2e8f0;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    /* 16px prevents iOS Safari from auto-zooming on focus */
+    .field input,
+    .field textarea {
+      width: 100%;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 16px;
+      font-family: inherit;
+      min-height: 46px;
+    }
+
+    .field input:focus-visible,
+    .field textarea:focus-visible,
+    button:focus-visible {
+      outline: 2px solid #fbbf24;
+      outline-offset: 2px;
+    }
+
+    .field textarea {
+      min-height: 96px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      background: rgba(15, 23, 42, 0.85);
+      color: #f1f5f9;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 999px;
+      min-height: 44px;
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .chip[aria-pressed="true"] {
+      background: #fbbf24;
+      color: #0f172a;
+      border-color: #fbbf24;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    button.primary,
+    button.secondary {
+      border: none;
+      border-radius: 14px;
+      min-height: 48px;
+      padding: 14px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    button.primary {
+      background: #fbbf24;
+      color: #0f172a;
+    }
+
+    button.secondary {
+      background: rgba(51, 65, 85, 0.95);
+      color: #f8fafc;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+    }
+
+    .toast {
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: #34d399;
+      min-height: 20px;
+    }
+
+    #confetti {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    @media (forced-colors: active) {
+      .unit, .card, .chip, button.primary, button.secondary {
+        border: 1px solid ButtonText;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <main id="app">
+    <header class="hero">
+      <div class="badge" id="statusBadge" aria-live="polite">Countdown to 2027</div>
+      <h1 id="headline">Happy New Year 2027</h1>
+    </header>
+
+    <section class="countdown" aria-label="Time remaining until January 1, 2027">
+      <div class="unit"><span class="unit-val" id="days" aria-atomic="true">00</span><span class="unit-lbl">Days</span></div>
+      <div class="unit"><span class="unit-val" id="hours" aria-atomic="true">00</span><span class="unit-lbl">Hours</span></div>
+      <div class="unit"><span class="unit-val" id="mins" aria-atomic="true">00</span><span class="unit-lbl">Mins</span></div>
+      <div class="unit"><span class="unit-val" id="secs" aria-atomic="true">00</span><span class="unit-lbl">Secs</span></div>
+    </section>
+
+    <section class="card" aria-label="Customize your New Year wish">
+      <div class="presets" id="presets" role="group" aria-label="Wish tone presets">
+        <button type="button" class="chip" aria-pressed="true" data-wish="Wishing you health, big wins, and calm mornings all through 2027.">Warm</button>
+        <button type="button" class="chip" aria-pressed="false" data-wish="May 2027 bring fewer meetings, faster Wi-Fi, and 365 great days.">Playful</button>
+        <button type="button" class="chip" aria-pressed="false" data-wish="Here's to bold goals, steady growth, and a standout 2027.">Ambitious</button>
+      </div>
+
+      <div class="field">
+        <label for="recipient">To</label>
+        <input id="recipient" type="text" autocomplete="name" enterkeyhint="next" placeholder="Friend, family, or team name" maxlength="50" />
+      </div>
+
+      <div class="field">
+        <label for="message">Wish</label>
+        <textarea id="message" enterkeyhint="done" maxlength="300">Wishing you health, big wins, and calm mornings all through 2027.</textarea>
+      </div>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </section>
+
+    <div class="actions">
+      <button type="button" class="secondary" id="copyBtn">Copy Wish</button>
+      <button type="button" class="primary" id="shareBtn">Share &amp; Pop</button>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const target = new Date(2027, 0, 1, 0, 0, 0).getTime();
+      const motionQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+
+      const els = {
+        statusBadge: document.getElementById("statusBadge"),
+        days: document.getElementById("days"),
+        hours: document.getElementById("hours"),
+        mins: document.getElementById("mins"),
+        secs: document.getElementById("secs"),
+        recipient: document.getElementById("recipient"),
+        message: document.getElementById("message"),
+        toast: document.getElementById("toast"),
+        copyBtn: document.getElementById("copyBtn"),
+        shareBtn: document.getElementById("shareBtn"),
+        presets: document.getElementById("presets")
+      };
+
+      let celebrated = false;
+      let timerId = null;
+
+      function tick() {
+        const diff = target - Date.now();
+        if (diff <= 0) {
+          els.days.textContent = "00";
+          els.hours.textContent = "00";
+          els.mins.textContent = "00";
+          els.secs.textContent = "00";
+          els.statusBadge.textContent = "Welcome to 2027";
+          if (timerId) {
+            clearInterval(timerId);
+            timerId = null;
+          }
+          if (!celebrated) {
+            celebrated = true;
+            burst();
+          }
+          return;
+        }
+
+        els.days.textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
+        els.hours.textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, "0");
+        els.mins.textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
+        els.secs.textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+      }
+
+      tick();
+      timerId = setInterval(tick, 1000);
+      document.addEventListener("visibilitychange", function () {
+        if (!document.hidden) tick();
+      });
+
+      els.presets.addEventListener("click", function (e) {
+        const chip = e.target.closest(".chip");
+        if (!chip) return;
+        els.presets.querySelectorAll(".chip").forEach(function (c) {
+          c.setAttribute("aria-pressed", "false");
+        });
+        chip.setAttribute("aria-pressed", "true");
+        els.message.value = chip.dataset.wish || "";
+      });
+
+      function formattedWish() {
+        const name = els.recipient.value.trim();
+        const body = els.message.value.trim() || "Wishing you a wonderful 2027!";
+        return name ? "Happy New Year 2027, " + name + "! " + body : "Happy New Year 2027! " + body;
+      }
+
+      function showToast(text) {
+        els.toast.textContent = text;
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(function () {
+          els.toast.textContent = "";
+        }, 2500);
+      }
+
+      async function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(text);
+            return true;
+          } catch (_) {}
+        }
+        const temp = document.createElement("textarea");
+        temp.value = text;
+        temp.setAttribute("readonly", "");
+        temp.setAttribute("aria-hidden", "true");
+        temp.style.position = "fixed";
+        temp.style.top = "0";
+        temp.style.left = "0";
+        temp.style.opacity = "0";
+        document.body.appendChild(temp);
+        temp.focus({ preventScroll: true });
+        temp.select();
+        temp.setSelectionRange(0, text.length);
+        let ok = false;
+        try {
+          ok = document.execCommand("copy");
+        } catch (_) {
+          ok = false;
+        }
+        document.body.removeChild(temp);
+        return ok;
+      }
+
+      els.copyBtn.addEventListener("click", async function () {
+        const ok = await copyText(formattedWish());
+        showToast(ok ? "Copied to clipboard." : "Select and copy the wish manually.");
+      });
+
+      const canvas = document.getElementById("confetti");
+      const ctx = canvas.getContext("2d");
+      let particles = [];
+      let rafId = null;
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(window.innerWidth * dpr);
+        canvas.height = Math.floor(window.innerHeight * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener("resize", resize);
+
+      function draw() {
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        particles = particles.filter(function (p) { return p.life > 0; });
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.22;
+          p.life -= 1;
+          ctx.globalAlpha = Math.max(0, p.life / 80);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(p.x, p.y, p.size, p.size * 0.7);
+        }
+        ctx.globalAlpha = 1;
+
+        if (particles.length > 0) {
+          rafId = requestAnimationFrame(draw);
+        } else {
+          rafId = null;
+        }
+      }
+
+      function burst() {
+        if (motionQuery && motionQuery.matches) return;
+        const colors = ["#fbbf24", "#38bdf8", "#f472b6", "#34d399", "#f8fafc"];
+        const cx = window.innerWidth / 2;
+        const cy = window.innerHeight * 0.45;
+        for (let i = 0; i < 65; i++) {
+          particles.push({
+            x: cx,
+            y: cy,
+            vx: (Math.random() - 0.5) * 9,
+            vy: (Math.random() - 0.85) * 9,
+            size: 4 + Math.random() * 5,
+            color: colors[i % colors.length],
+            life: 65 + Math.random() * 25
+          });
+        }
+        if (!rafId) {
+          rafId = requestAnimationFrame(draw);
+        }
+      }
+
+      els.shareBtn.addEventListener("click", async function () {
+        burst();
+        const text = formattedWish();
+
+        if (navigator.share) {
+          try {
+            await navigator.share({ title: "New Year 2027 Wishes", text: text });
+            return;
+          } catch (err) {
+            if (err && err.name === "AbortError") return;
+          }
+        }
+
+        const ok = await copyText(text);
+        showToast(ok ? "Wish copied for sharing." : "Confetti popped!");
+      });
+    })();
+  </script>
+</body>
+</html>
